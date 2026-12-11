@@ -1,0 +1,13 @@
+Machine-Learning-Based Classification of Ultrafast VCSEL Photonic-Neuron Responses from Raw Experimental Waveforms
+
+Authors: Rafiqul Samir Ahsan, Md. Arafat Jamil, Tanvir Ahmmed Kawser, Syed Murshid Aman, Kamruddin Nur, and Aminun Nahar. All authors are from the Department of Computer Science and Engineering, American International University-Bangladesh (AIUB). Md. Arafat Jamil is the second author of this paper.
+
+This paper was accepted and presented at ICRPSET 2026, held at the Faculty of Engineering, University of Rajshahi, on 8-9 December 2026. The paper ID is 542.
+
+VCSELs (vertical-cavity surface-emitting lasers) can behave like artificial neurons, responding to input signals with very fast optical pulses. In our experiments, the laser produced different response patterns depending on the input, and we recorded these responses as raw electrical waveforms. The goal of this work was to classify which response type a waveform belongs to, directly from the raw signal, without hand-crafted features from physics.
+
+Our dataset contains 29,114,000 labelled waveform windows. Each window is a short slice of the recorded signal, only 3 nanoseconds long. Working with more than 29 million windows made training and evaluation heavy, so we compared several machine learning approaches to find one that is both accurate and practical.
+
+The best result came from a hybrid model that combines features from the raw waveform with a small deep network, and then classifies with XGBoost. This Raw60+Deep64 XGBoost hybrid reached a test average precision (AP) of 0.8653. A pure deep learning model, MultiScaleTemporalNet, was close behind with an AP of 0.8643. For comparison, a simple peak-threshold baseline, which only looks at the highest point of the waveform, scored an AP of just 0.5142. So the machine learning models are much better than the simple rule-based method.
+
+The results show that machine learning can read these ultrafast photonic-neuron responses reliably from raw data. This is useful for building faster, light-based computing systems, where the computer needs to understand the laser's response in real time. In future work we want to test the models on new experimental conditions and make them small enough to run close to the hardware.
