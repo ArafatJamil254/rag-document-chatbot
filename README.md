@@ -43,7 +43,7 @@ work well, then add the LLM on top.
 
 - `model/generate.py` — builds a prompt from the question and the top
   retrieved passages, then calls Google's Gemini model
-  (`gemini-2.5-flash`, free tier) over plain REST with `urllib`, so no
+  (`gemini-3.5-flash-lite`, free tier) over plain REST with `urllib`, so no
   extra SDK dependency. The prompt tells the model to answer only from
   the passages, keep it short, cite sources like [1] and [2], and say
   "I don't know from this document" if the answer is not there.

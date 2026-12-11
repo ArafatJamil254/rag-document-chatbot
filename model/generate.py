@@ -20,7 +20,7 @@ import urllib.request
 
 # Free-tier Flash model. Google renames/retires models now and then,
 # so the name can be changed without touching code: GEMINI_MODEL=...
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 # Below this similarity the document probably does not contain the
