@@ -39,7 +39,7 @@ Step 1 is extractive: it shows passages copied from the document, not a
 written answer. That was on purpose — first I wanted the search part to
 work well, then add the LLM on top.
 
-## Step 2 — written answers with Gemini (current)
+## Step 2 — written answers with Gemini
 
 - `model/generate.py` — builds a prompt from the question and the top
   retrieved passages, then calls Google's Gemini model
@@ -72,6 +72,28 @@ work well, then add the LLM on top.
 If Google retires the model name, set `GEMINI_MODEL` in `.env` to the
 new free Flash model — no code change needed.
 
+## Step 3 — Streamlit demo (current)
+
+**Live demo:** link coming after deploy.
+
+- `streamlit_app.py` — the same chatbot as a Streamlit page, so it
+  can run on Streamlit Cloud like my other two projects. Pick a
+  sample document or paste your own text, tap an example question
+  or write your own, and get the answer with source passages.
+- The document index is cached by the hash of its text
+  (`st.cache_resource`), so asking more questions about the same
+  document does not re-embed it every time.
+- On Streamlit Cloud the Gemini key goes in the app secrets
+  (app settings → Secrets), never in the code:
+
+```toml
+GEMINI_API_KEY = "your-key-here"
+```
+
+  Locally the same variable can come from the environment or
+  `.env`. Without a key the demo shows passages only, with a note
+  saying the LLM answer is off — same honest fallback as Step 2.
+
 ## How to run
 
 ```bash
@@ -85,6 +107,12 @@ Then open http://localhost:5000. The first question downloads the
 embedding model (about 90 MB), so it takes a little longer. Without a
 Gemini key it still works — you just get passages instead of a written
 answer (see Step 2 above).
+
+Streamlit version instead:
+
+```bash
+streamlit run streamlit_app.py
+```
 
 Quick check without the web page:
 
@@ -113,7 +141,7 @@ python scripts/check.py
 - [x] Step 2: written answers with an LLM (Gemini free tier), using the
       retrieved passages as context, with sources shown
 - [ ] PDF upload
-- [ ] Streamlit live demo, like my other two projects
+- [x] Streamlit demo (Step 3) — deploy pending, live link to add
 - [ ] Bangla support (multilingual embedding model)
 - [ ] Chat history / follow-up questions
 
@@ -132,3 +160,7 @@ python scripts/check.py
 - API keys belong in environment variables, never in code. Designing
   the fallback first (passages only) meant the app works with or
   without a key.
+- Keeping the core (`model/`) separate from the page meant the
+  Streamlit version was mostly a new front end — the retrieval and
+  generation code did not change. Caching the index by document
+  hash keeps repeat questions fast.
