@@ -91,3 +91,13 @@ footer {
   text-align: center;
   margin-top: 28px;
 }
+
+.answer {
+  border: 1px solid #2f6f6a;
+  background: #f7fafa;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+.answer p { margin: 4px 0; white-space: pre-wrap; }

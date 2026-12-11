@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 # downloaded embedding model cache
 .cache/
+
+# API keys stay out of git
+.env

@@ -1,4 +1,9 @@
-"""Flask page for the RAG document chatbot (Step 1: retrieval only)."""
+"""Flask page for the RAG document chatbot.
+
+Step 1 finds the matching passages. Step 2 also asks Gemini to
+write an answer from those passages, when GEMINI_API_KEY is set.
+Without a key the page shows the passages only, like Step 1.
+"""
 
 import os
 import sys
@@ -7,9 +12,32 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from flask import Flask, render_template, request
 
+from model.generate import generate_answer, generation_status
 from model.rag import DocumentIndex
 
 BASE = os.path.join(os.path.dirname(__file__), "..")
+
+
+def load_dotenv():
+    """Read KEY=value lines from a local .env file, if there is one.
+
+    Small hand-written version so the project needs no extra package.
+    Real environment variables win over the file. The .env file is
+    gitignored, so the key never reaches GitHub.
+    """
+    path = os.path.join(BASE, ".env")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip())
+
+
+load_dotenv()
 SAMPLES = {
     "icrpset": ("My ICRPSET 2026 paper (abstract)", "samples/icrpset-abstract.txt"),
     "mango": ("Mango leaf diseases", "samples/mango-diseases.txt"),
@@ -77,6 +105,17 @@ def ask():
     index = get_index(key, name, text)
     matches = index.answer_question(question, top_k=3)
 
+    # Step 2: written answer from the passages, if a key is set and
+    # the match is strong enough. Otherwise answer stays None and
+    # the page explains why, showing the passages like Step 1.
+    answer = generate_answer(question, matches)
+    answer_note = None
+    if answer is None:
+        answer_note = generation_status(matches) or (
+            "The LLM call failed (network, quota or model name), so "
+            "here are the matching passages instead."
+        )
+
     return render_template(
         "index.html",
         samples=SAMPLES,
@@ -85,6 +124,8 @@ def ask():
             "document": name,
             "chunk_count": len(index.chunks),
             "matches": matches,
+            "answer": answer,
+            "answer_note": answer_note,
         },
     )
 

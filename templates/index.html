@@ -15,8 +15,9 @@
       passages whose meaning is closest to your question.
     </p>
     <p class="note">
-      Step 1 shows the matching passages directly. Writing a full answer
-      with an LLM comes in Step 2.
+      If a Gemini API key is set, the app also writes a short answer
+      from those passages, with citations. Without a key it shows the
+      matching passages only.
     </p>
 
     {% if error %}<p class="error">{{ error }}</p>{% endif %}
@@ -47,19 +48,26 @@
       <label class="question-label" for="question">Your question</label>
       <input type="text" id="question" name="question"
              placeholder="e.g. What accuracy did the XGBoost model get?">
-      <button type="submit">Search the document</button>
+      <button type="submit">Ask</button>
     </form>
 
     {% if result %}
     <section class="result">
-      <h2>Best matching passages</h2>
       <p class="meta">
         Document: {{ result.document }} ({{ result.chunk_count }} chunks)<br>
         Question: {{ result.question }}
       </p>
+      {% if result.answer %}
+      <h2>Answer</h2>
+      <div class="answer"><p>{{ result.answer }}</p></div>
+      {% endif %}
+      {% if result.answer_note %}
+      <p class="note">{{ result.answer_note }}</p>
+      {% endif %}
+      <h2>Source passages</h2>
       {% for match in result.matches %}
       <div class="passage">
-        <p class="score">Similarity: {{ "%.2f"|format(match.score) }}</p>
+        <p class="score">[{{ loop.index }}] Similarity: {{ "%.2f"|format(match.score) }}</p>
         <p>{{ match.chunk }}</p>
       </div>
       {% endfor %}
