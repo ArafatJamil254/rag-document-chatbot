@@ -74,7 +74,7 @@ new free Flash model — no code change needed.
 
 ## Step 3 — Streamlit demo (current)
 
-**Live demo:** link coming after deploy.
+**Live demo:** https://rag-document-chatbot-arafat.streamlit.app/
 
 - `streamlit_app.py` — the same chatbot as a Streamlit page, so it
   can run on Streamlit Cloud like my other two projects. Pick a
