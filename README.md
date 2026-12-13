@@ -77,9 +77,17 @@ new free Flash model — no code change needed.
 **Live demo:** https://rag-document-chatbot-arafat.streamlit.app/
 
 - `streamlit_app.py` — the same chatbot as a Streamlit page, so it
-  can run on Streamlit Cloud like my other two projects. Pick a
-  sample document or paste your own text, tap an example question
-  or write your own, and get the answer with source passages.
+  can run on Streamlit Cloud like my other two projects. It looks
+  like a chat: pick a sample document or paste your own text, then
+  ask in the chat box at the bottom (or tap an example question).
+  Questions and answers stack up as message bubbles, and each
+  answer keeps its source passages in an expander underneath it.
+  The history is a list in `st.session_state`, so it survives
+  Streamlit re-running the page but is gone when the tab closes.
+  Changing the document clears the chat. Each question is still
+  answered from the document alone — the history is only shown on
+  the page, it is not sent to the model, so follow-up questions
+  like "what about the second one?" do not work yet.
 - The document index is cached by the hash of its text
   (`st.cache_resource`), so asking more questions about the same
   document does not re-embed it every time.
@@ -143,7 +151,8 @@ python scripts/check.py
 - [ ] PDF upload
 - [x] Streamlit demo (Step 3) — deploy pending, live link to add
 - [ ] Bangla support (multilingual embedding model)
-- [ ] Chat history / follow-up questions
+- [x] Chat-style interface with history (Streamlit demo)
+- [ ] Follow-up questions that use the chat history as context
 
 ## What I learned
 
@@ -164,3 +173,7 @@ python scripts/check.py
   Streamlit version was mostly a new front end — the retrieval and
   generation code did not change. Caching the index by document
   hash keeps repeat questions fast.
+- Streamlit re-runs the whole page on every click, so chat history
+  has to live in `st.session_state` as a list of messages that the
+  page redraws each time. The bubbles are just that list, drawn
+  oldest first.
