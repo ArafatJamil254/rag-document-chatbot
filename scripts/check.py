@@ -17,7 +17,7 @@ def load(path):
 
 def ask(index, question):
     print(f"\nQ: {question}")
-    for match in index.answer_question(question, top_k=3):
+    for match in index.answer_question(question, top_k=5):
         first_line = match["chunk"].replace("\n", " ")[:110]
         print(f"  {match['score']:.3f}  {first_line}...")
 

@@ -101,7 +101,7 @@ def ask_question(name, text, question):
     """
     text_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
     index = get_index(text_hash, name, text)
-    matches = index.answer_question(question, top_k=3)
+    matches = index.answer_question(question, top_k=5)
     answer = generate_answer(question, matches)
     note = None
     if answer is None:

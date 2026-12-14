@@ -103,7 +103,7 @@ def ask():
         )
 
     index = get_index(key, name, text)
-    matches = index.answer_question(question, top_k=3)
+    matches = index.answer_question(question, top_k=5)
 
     # Step 2: written answer from the passages, if a key is set and
     # the match is strong enough. Otherwise answer stays None and

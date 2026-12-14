@@ -81,7 +81,7 @@ def build_index(chunks):
     return np.asarray(embeddings, dtype=np.float32)
 
 
-def search(question, chunks, embeddings, top_k=3):
+def search(question, chunks, embeddings, top_k=5):
     """Find the top_k chunks closest in meaning to the question.
 
     Embeddings are normalised, so cosine similarity is just a dot
@@ -107,7 +107,7 @@ class DocumentIndex:
         self.chunks = chunk_text(text)
         self.embeddings = build_index(self.chunks)
 
-    def answer_question(self, question, top_k=3):
+    def answer_question(self, question, top_k=5):
         """Return the best matching passages for a question.
 
         Extractive for now: these are passages copied from the
